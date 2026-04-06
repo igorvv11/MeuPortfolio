@@ -9,7 +9,7 @@ import Skills from "./components/Skills";
 export default function Home() {
   return (
   <div>
-<Navbar />
+<Navbar isHome={true} />
 <Hero />
 <About />
 <Skills />

@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 import { FiGithub, FiArrowRight, FiFileText } from "react-icons/fi";
 import FotoPerfil from "@/public/assests/images/fotoPerfil.jpeg"
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Hero() {
-  // Variantes para animação coordenada
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2, // Intervalo entre cada elemento
+        staggerChildren: 0.2, 
       },
     },
   };
@@ -24,13 +24,11 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-[#0A0A0A]">
-      {/* Elementos Decorativos de Fundo (Glows) */}
       <div className="absolute top-1/4 -left-20 w-72 h-72 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/10 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
         
-        {/* Lado Esquerdo: Texto e Ações */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -63,15 +61,16 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={    itemVariants} className="flex flex-wrap gap-4 pt-4">
-            <button className="group flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-lg shadow-indigo-500/20">
+            <Link href="/projects" className="group flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-lg shadow-indigo-500/20">
               Ver Projetos
               <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
             
-            <button className="flex items-center gap-2 border border-zinc-800 hover:bg-zinc-900 text-white px-8 py-4 rounded-full font-bold transition-all">
+            
+            <a href="https://github.com/igorvv11" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border border-zinc-800 hover:bg-zinc-900 text-white px-8 py-4 rounded-full font-bold transition-all">
               <FiGithub size={20} />
               GitHub
-            </button>
+            </a>
           </motion.div>
         </motion.div>
 
